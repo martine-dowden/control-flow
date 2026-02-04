@@ -1,0 +1,79 @@
+<h2>Users</h2>
+
+<div class="filter">
+  <span class="material-symbols-outlined icon" aria-hidden="true">
+    filter_list
+  </span>
+  <input
+    type="search"
+    aria-label="filter"
+    placeholder="Filter Users..."
+    [formControl]="filterControl"
+  >
+</div>
+
+<h3>Structural Directive</h3>
+<ul class="users">
+  <li *ngFor="let user of users$ | async; trackBy: trackById; let i = index">
+    <div class="title">
+      {{ i + 1 }}: {{ user.firstName }} {{ user.lastName }}
+    </div>
+    <div class="details">{{ user.jobTitle }} at {{ user.company }}</div>
+    <div class="salary">
+      <span class="title">Salary: </span>
+      <ng-container *ngIf="user.salary < 75_000">less than 75,000 </ng-container>
+      <ng-container *ngIf="user.salary >= 75_000 && user.salary < 100_000">77,000 - 100,000</ng-container>
+      <ng-container *ngIf="user.salary >= 100_000">greater than 100,000</ng-container>
+    </div>
+    <div [ngSwitch]="true" class="status" [ngClass]="employmentStatus[user.status]">
+      <ng-container *ngSwitchCase="employmentStatus[user.status] === 'unemployed'">Inactive</ng-container>
+      <ng-container *ngSwitchCase="
+        employmentStatus[user.status] === 'consultant'
+        || employmentStatus[user.status] === 'employee'
+      ">
+        Active
+      </ng-container>
+      <ng-container *ngSwitchCase="employmentStatus[user.status] === 'retired'">Retired</ng-container>
+      <ng-container *ngSwitchDefault>Unknown</ng-container>
+    </div>
+  </li>
+  <li *ngIf="(users$ | async)?.length === 0" class="no-data">No users found</li>
+</ul>
+
+<div class="list-info" *ngIf="users$ | async as users">
+  {{ users.length }} of {{ fullList.length }} Users
+</div>
+
+<h3>Control Flow Block</h3>
+<ul class="users">
+  @for (user of users$ | async; track user.id; let i = $index;) {
+    <li>
+      <div class="title">
+        {{ i + 1 }}: {{ user.firstName }} {{ user.lastName }}
+      </div>
+      <div class="details">{{ user.jobTitle }} at {{ user.company }}</div>
+      <div class="salary">
+        <span class="title">Salary: </span>
+        @if (user.salary < 75_000) { less than 75,000 }
+        @else if (user.salary < 100_000) { 77,000 - 100,000 }
+        @else { greater than 100,000 } 
+      </div>
+      <div class="status" [ngClass]="employmentStatus[user.status]">
+        @switch (true) {
+          @case(employmentStatus[user.status] === 'unemployed') { Inactive }
+          @case(employmentStatus[user.status] === 'consultant' || employmentStatus[user.status] === 'employee') { Active }
+          @case(employmentStatus[user.status] === 'retired') { Retired }
+          @default { Unknown }
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="no-data">No users found</li>
+  }
+</ul>
+
+@if (users$ | async; as users) {
+  <div class="list-info">
+    {{ users.length }} of {{ fullList.length }} Users
+  </div>
+}

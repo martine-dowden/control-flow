@@ -1,0 +1,56 @@
+ul.users {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  border: solid 1px var(--border);
+  border-radius: 4px;
+  padding: 12px 16px;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  .name, .details { grid-column: span 2; }
+  & > .title { font-size: large; }
+}
+
+.details {
+  font-size: smaller;
+  margin-bottom: 6px;
+}
+
+.list-info {
+  text-align: right;
+}
+
+.salary .title {
+  color: var(--color);
+}
+
+.status {
+  justify-self: end;
+  font-size: smaller;
+  padding: 2px 6px;
+  border-radius: 12px;
+  border: solid 1px var(--neutral);
+  background: var(--neutral-background);
+  color: var(--neutral-text);
+  &.unemployed {
+    background: var(--warning-background);
+    border-color: var(--warning);
+    color: var(--warning-text);
+  }
+  &.retired {
+    background: var(--primary-background);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  &.consultant, &.employee {
+    background: var(--secondary-background);
+    color: var(--secondary-text);
+    border-color: var(--secondary-border);
+  }
+}

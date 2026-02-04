@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+
+html {
+  --typography: Roboto, "Helvetica Neue", sans-serif; 
+  --background: #fafafa;
+  --primary: oklch(38% 0.07685 254.398);
+  --primary-border: oklch(80% 0.07685 254.398);
+  --primary-background: oklch(80% 0.07685 254.398 / .30);
+
+  --secondary: oklch(94% 0.0753 119.106);
+  --secondary-background: oklch(94% 0.0753 119.106 / .3);
+  --secondary-text: oklch(40.424% 0.06453 120.433);
+  
+  --warning: oklch(77.321% 0.13805 61.159);
+  --warning-text: oklch(42.798% 0.09687 56.788);
+  --warning-background: oklch(77.321% 0.13805 61.159 / .16);
+  
+  --no-data: oklch(96% 0.05 96 / .5);
+  --neutral: oklch(80% 0 271.152);
+  --neutral-background: oklch(80% 0 271.152 / .16);
+  --neutral-text: oklch(49.97% 0.00006 271.152);
+
+  --color: oklch(28.094% 0.00003 271.152);
+  --border: oklch(86% 0.0753 119.106);
+  --margin: 0 2rem;
+}
+
+html, body { 
+  height: 100%;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+body { 
+  font-family: var(--typography); 
+  background: var(--background);
+  margin: 0;
+  color: var(--color);
+}
+
+main {
+  margin: var(--margin);
+}
+
+h1, h2, h3, h4, h5, h6 { 
+  color: var(--secondary-text);
+  margin: 1em 0 .5em;
+}
+h1 { font-size: calc((log(6) + .5) * 1rem);}
+h2 { font-size: calc((log(5) + .5) * 1rem);}
+h3 { font-size: calc((log(4) + .5) * 1rem);}
+h4 { font-size: calc((log(3) + .5) * 1rem);}
+h5 { font-size: calc((log(2) + .5) * 1rem);}
+h6 { font-size: 1rem; }
+
+a:any-link {
+  color: var(--primary);
+}
+
+input:where(:not([type="checkbox"]), :not([type="radio"])) {
+  display: block;
+  width: 100%;
+  border: solid 1px var(--neutral);
+  padding: .75rem 1rem;
+  background: none;
+  font-size: 1rem;
+  border-radius: 4px;
+  font-family: var(--typography);
+  &:focus {
+    outline: solid 1px var(--primary-border);
+    outline-offset: 2px;
+  }
+}
+
+.no-data {
+  background-color: var(--no-data);
+  border-color: var(--no-data);
+}
+
+.title { 
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  border: solid 1px var(--neutral);
+  border-radius: 4px;
+  input { border: none }
+  input:focus { outline: none; }
+  .icon {
+    color: var(--neutral-text);
+    margin: 0 6px;
+  }
+  &:focus-within {
+    outline: solid 1px var(--primary-border);
+    outline-offset: 2px;
+    .icon { color: var(--primary) }
+  }
+}
